@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>リコリコ！｜ステージクリア型マッチ3パズル</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Subtle repeating Riko-chan watermark background -->
+    <div class="riko-bg-pattern"></div>
+
+    <!-- Top Header -->
+    <header class="top-bar">
+      <button class="icon-btn" id="mapBtn" title="ステージ選択">🗺️</button>
+      <div class="stage-pill">
+        <span id="stageLabel">STAGE 1</span>
+        <span class="stage-sub" id="stageName">はじめの原っぱ</span>
+      </div>
+      <button class="icon-btn" id="soundBtn" title="音オン/オフ">🔊</button>
+    </header>
+
+    <!-- Riko-chan Cheering Mission Banner -->
+    <section class="mission-bar">
+      <div class="riko-cheer-wrap">
+        <div class="riko-avatar" id="rikoAvatar">
+          <img src="./assets/riko_front.png" alt="リコちゃん" />
+        </div>
+        <div class="riko-bubble" id="rikoBubble">リコリコ〜！</div>
+      </div>
+
+      <div class="mission-info">
+        <div class="mission-title">のこり石板</div>
+        <div class="mission-goal">
+          <span class="slate-icon">🟨</span>
+          <span id="slateLeft">0</span>
+        </div>
+      </div>
+
+      <div class="moves-box" id="movesBox">
+        <span class="moves-label">あと</span>
+        <span class="moves-val" id="movesVal">18</span>
+        <span class="moves-unit">手</span>
+      </div>
+
+      <div class="score-box">
+        <span class="score-label">SCORE</span>
+        <span class="score-val" id="scoreVal">0</span>
+      </div>
+    </section>
+
+    <!-- Match-3 Board -->
+    <main class="board-wrap">
+      <div class="combo-float hidden" id="comboFloat">2連鎖！</div>
+      <!-- Big Riko-chan Cut-in on 3+ combos / Rainbow! -->
+      <div class="riko-cutin hidden" id="rikoCutin">
+        <img src="./assets/riko_front.png" alt="リコちゃん" class="cutin-img" />
+        <div class="cutin-text" id="cutinText">リコリコ〜！！</div>
+      </div>
+      <canvas id="boardCanvas"></canvas>
+    </main>
+
+    <!-- Footer Hint with tiny Riko peeking -->
+    <footer class="hint-strip">
+      <img src="./assets/riko_face.png" class="tiny-riko" alt="" />
+      スワイプ/タップで交換！ 4つ=<strong>⚡</strong> · 5つ=<strong>リコ虹メダル</strong>
+      <img src="./assets/riko_face.png" class="tiny-riko" alt="" />
+    </footer>
+
+    <!-- Title / Stage Select Overlay -->
+    <div class="overlay" id="mapOverlay">
+      <div class="modal-card">
+        <div class="modal-deco-row">
+          <img src="./assets/riko_front.png" class="dance-riko" alt="" />
+          <div class="logo-box">
+            <div class="logo-sub">ステージ型マッチ3パズル</div>
+            <h1 class="game-logo">リコリコ！</h1>
+          </div>
+          <img src="./assets/riko_front.png" class="dance-riko flip" alt="" />
+        </div>
+        <div class="portrait-ring">
+          <img src="./assets/riko_hero.jpg" alt="リコちゃんとモルモット" />
+        </div>
+        <div class="stage-list" id="stageList"></div>
+        <a href="../rikopan/" class="switch-link">
+          🌼 姉妹作「リコパン！」で遊ぶ
+        </a>
+        <a href="../" class="switch-link" style="margin-left:6px;">🏠 トップ</a>
+      </div>
+    </div>
+
+    <!-- Clear / Fail Overlay -->
+    <div class="overlay hidden" id="resultOverlay">
+      <div class="modal-card">
+        <div class="result-riko-row">
+          <img src="./assets/riko_face.png" class="mini-pop" alt="" />
+          <div class="stars-row" id="starsRow">⭐⭐⭐</div>
+          <img src="./assets/riko_face.png" class="mini-pop" alt="" />
+        </div>
+        <h2 class="result-title" id="resultTitle">ステージクリア！</h2>
+        <div class="result-hero">
+          <img src="./assets/riko_hero.jpg" alt="リコちゃん" />
+        </div>
+        <div class="result-score" id="finalScore">0</div>
+        <div class="result-sub" id="resultSub">石板をすべてお花畑にしました！</div>
+        <div class="btn-group">
+          <button class="play-btn" id="nextBtn">▶ つぎのステージ</button>
+          <button class="sub-btn" id="retryBtn">↻ もういっかい</button>
+          <button class="sub-btn" id="backMapBtn">🗺️ ステージ一覧</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>
