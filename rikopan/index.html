@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>リコパン！｜リコちゃん満載の一筆書きパズル</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Top Status Bar -->
+    <header class="top-bar">
+      <div class="stat-pill">
+        <span class="stat-label">SCORE</span>
+        <span class="stat-val" id="scoreVal">0</span>
+      </div>
+      <div class="timer-pill" id="timerPill">
+        <span class="timer-icon">⏱</span>
+        <span id="timerVal">60</span>
+      </div>
+      <button class="sound-btn" id="soundBtn" title="音オン/オフ">🔊</button>
+    </header>
+
+    <!-- Battle Stage (Riko-chan vs Cute Monsters!) -->
+    <section class="battle-stage" id="battleStage">
+      <div class="stage-clouds"></div>
+      <div class="stage-grass"></div>
+
+      <!-- Combo / Fever Banner -->
+      <div class="combo-badge hidden" id="comboBadge">
+        <span id="comboNum">2</span> COMBO!
+      </div>
+      <div class="fever-banner hidden" id="feverBanner">✨ リコリコ FEVER ×2 ✨</div>
+
+      <!-- Riko-chan Hero with Speech Bubble -->
+      <div class="hero-wrap" id="heroWrap">
+        <div class="riko-bubble" id="rikoBubble">リコパン〜！</div>
+        <img src="./assets/riko_front.png" alt="リコちゃん" class="hero-img" />
+        <div class="hero-shadow"></div>
+      </div>
+
+      <!-- Projectile Layer -->
+      <div class="fx-layer" id="fxLayer"></div>
+
+      <!-- Monster -->
+      <div class="monster-wrap" id="monsterWrap">
+        <div class="monster-hp-bar"><div class="monster-hp-fill" id="monsterHpFill"></div></div>
+        <div class="monster-body" id="monsterBody">👾</div>
+        <div class="monster-name" id="monsterName">ピヨスライム</div>
+        <div class="monster-shadow"></div>
+      </div>
+    </section>
+
+    <!-- Fever Gauge -->
+    <div class="fever-bar-wrap">
+      <span class="fever-label">FEVER</span>
+      <div class="fever-track">
+        <div class="fever-fill" id="feverFill"></div>
+      </div>
+      <span class="monster-count" id="koCount">KO: 0</span>
+    </div>
+
+    <!-- Hex Puzzle Board with Riko Watermark & Cut-in -->
+    <main class="board-wrap">
+      <div class="riko-bg-pattern"></div>
+      <div class="riko-cutin hidden" id="rikoCutin">
+        <img src="./assets/riko_front.png" alt="リコちゃん" class="cutin-img" />
+        <div class="cutin-text" id="cutinText">リコパン〜！！</div>
+      </div>
+      <canvas id="boardCanvas"></canvas>
+    </main>
+
+    <!-- Hint Strip with peeking mini Rikos -->
+    <footer class="hint-strip">
+      <img src="./assets/riko_face.png" class="tiny-riko" alt="" />
+      3つ以上なぞって攻撃！ 7つ以上で <strong>リコ虹ボム</strong>！
+      <img src="./assets/riko_face.png" class="tiny-riko" alt="" />
+    </footer>
+
+    <!-- Start Overlay -->
+    <div class="overlay" id="startOverlay">
+      <div class="modal-card">
+        <div class="modal-deco-row">
+          <img src="./assets/riko_front.png" class="dance-riko" alt="" />
+          <div class="logo-box">
+            <div class="logo-sub">一筆書きパズルアクション</div>
+            <h1 class="game-logo">リコパン！</h1>
+          </div>
+          <img src="./assets/riko_front.png" class="dance-riko flip" alt="" />
+        </div>
+        <div class="portrait-ring">
+          <img src="./assets/riko_hero.jpg" alt="リコちゃんとモルモット" class="portrait-img" />
+        </div>
+        <div class="best-line">ベストスコア: <strong id="bestScoreStart">0</strong></div>
+        <button class="play-btn" id="playBtn">▶ あそぶ！</button>
+        <a href="../" style="display:inline-block;margin-top:8px;font-size:12px;font-weight:800;color:#1d4ed8;text-decoration:none;padding:5px 12px;border-radius:999px;background:#eff6ff;">🏠 ゲーム選択にもどる</a>
+        <div class="mini-rules">
+          <div>🌼 ミモザ · ⚽ サッカー · 🐹 モルモット · 💎 リボン · 😊 リコちゃん</div>
+          <div>60秒でたくさんつなげて、モンスターを倒そう！</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Overlay -->
+    <div class="overlay hidden" id="resultOverlay">
+      <div class="modal-card">
+        <div class="result-riko-row">
+          <img src="./assets/riko_face.png" class="mini-pop" alt="" />
+          <div>
+            <div class="new-record hidden" id="newRecordBadge">🎉 NEW RECORD!</div>
+            <h2 class="result-title">タイムアップ！</h2>
+          </div>
+          <img src="./assets/riko_face.png" class="mini-pop" alt="" />
+        </div>
+        <div class="result-hero">
+          <img src="./assets/riko_hero.jpg" alt="リコちゃん" />
+        </div>
+        <div class="result-score" id="finalScore">0</div>
+        <div class="result-grid">
+          <div class="result-item">
+            <span class="ri-label">ベスト</span>
+            <span class="ri-val" id="bestScoreEnd">0</span>
+          </div>
+          <div class="result-item">
+            <span class="ri-label">最大コンボ</span>
+            <span class="ri-val" id="maxComboEnd">0</span>
+          </div>
+          <div class="result-item">
+            <span class="ri-label">倒した数</span>
+            <span class="ri-val" id="koEnd">0</span>
+          </div>
+        </div>
+        <button class="play-btn" id="retryBtn">↻ もういっかい！</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>
